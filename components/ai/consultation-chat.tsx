@@ -41,9 +41,14 @@ export default function ConsultationChat() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [messages, loading]);
 
   const send = async (text: string) => {
