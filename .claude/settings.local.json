@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx shadcn@latest init --yes --defaults)",
+      "Bash(npx shadcn@latest add card badge separator sheet dialog tabs select accordion --yes)",
+      "Bash(npm run *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/practice-areas/car-accidents)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/attorneys)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3000/api/intake -X POST -H \"Content-Type: application/json\" -d '{\"incidentType\":\"car-accident\",\"timeframe\":\"30-days\",\"injurySeverity\":\"serious-injury\",\"medicalTreatment\":\"hospital\",\"liability\":\"clearly-at-fault\",\"policeReport\":\"yes\"}')",
+      "Bash(curl -s http://localhost:3000/api/intake -X POST -H \"Content-Type: application/json\" -d '{\"incidentType\":\"car-accident\",\"timeframe\":\"30-days\",\"injurySeverity\":\"serious-injury\",\"medicalTreatment\":\"hospital\",\"liability\":\"clearly-at-fault\",\"policeReport\":\"yes\"}')",
+      "Bash(netstat -ano)",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(curl -s http://localhost:3002)",
+      "Bash(curl -s http://localhost:3004)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/practice-areas/car-accidents)",
+      "Bash(curl -s http://localhost:3003/api/intake -X POST -H \"Content-Type: application/json\" -d '{\"incidentType\":\"car-accident\",\"timeframe\":\"30-days\",\"injurySeverity\":\"serious-injury\",\"medicalTreatment\":\"hospital\",\"liability\":\"clearly-at-fault\",\"policeReport\":\"yes\"}')",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s http://localhost:3003/api/consultation -X POST -H \"Content-Type: application/json\" -d '{\"message\":\"how long do I have to file a claim\"}')",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d['answer'][:300]\\)\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/attorneys)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/results)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/about)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/contact)",
+      "Bash(curl -s http://localhost:3003/api/consultation -X POST -H \"Content-Type: application/json\" -d \"{\\\\\"message\\\\\":\\\\\"how long do I have to file\\\\\"}\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3003/practice-areas/wrongful-death)"
+    ]
+  }
+}
