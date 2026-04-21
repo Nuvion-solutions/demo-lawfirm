@@ -40,7 +40,7 @@ export default function ConsultationChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const isFirstMount = useRef(true);
 
   useEffect(() => {
@@ -48,7 +48,8 @@ export default function ConsultationChat() {
       isFirstMount.current = false;
       return;
     }
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const el = messagesContainerRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
   }, [messages, loading]);
 
   const send = async (text: string) => {
@@ -101,7 +102,7 @@ export default function ConsultationChat() {
         </div>
 
         {/* Messages */}
-        <div className="h-80 overflow-y-auto p-5 space-y-4">
+        <div ref={messagesContainerRef} className="h-80 overflow-y-auto p-5 space-y-4">
           {messages.map((msg, i) => (
             <motion.div
               key={i}
@@ -152,7 +153,6 @@ export default function ConsultationChat() {
               We&apos;re experiencing a technical issue. Please call us at (312) 555-0847.
             </div>
           )}
-          <div ref={bottomRef} />
         </div>
 
         {/* Suggested questions */}
